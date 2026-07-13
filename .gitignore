@@ -1,0 +1,9 @@
+# Ignore the secret keys
+.env
+
+# Ignore the local database log (so you don't leak user data)
+youtube_analytics_log.json
+
+# Ignore Mac system files and Python caches
+.DS_Store
+__pycache__/
