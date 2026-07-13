@@ -64,7 +64,7 @@ def analyze_comments(comments_list):
     prompt += "\n".join(comments_list)
     
     response = client.models.generate_content(
-        model='gemini-2.5-flash',
+        model='gemini-3.5-flash',
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -122,8 +122,8 @@ if st.button("ANALYZE COMMENTS 🚀"):
                 terminal_placeholder.markdown("<div class='terminal-box'>> SCAN COMPLETE.<br>> Outputting metrics below.</div>", unsafe_allow_html=True)
                 st.success("✅ Process Executed.")
            	# Save the analytics to a local file
-		with open("youtube_analytics_log.json", "a") as file:
-    		file.write(analytics.model_dump_json() + "\n")
+                with open("youtube_analytics_log.json", "a") as file:
+                    file.write(analytics.model_dump_json() + "\n")
 		     
                 st.subheader("Data Matrix Output")
                 col1, col2, col3 = st.columns(3)
